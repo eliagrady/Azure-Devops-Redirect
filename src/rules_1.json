@@ -21,5 +21,19 @@
       "regexFilter": "^https://(.*).visualstudio.com/(DefaultCollection/)?(.*)",
       "resourceTypes": ["main_frame"]
     }
+  },
+  {
+    "id": 2,
+    "priority": 10,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": { "host": "aex.dev.azure.com" }
+      }
+    },
+    "condition": {
+      "requestDomains": ["app.vsaex.visualstudio.com"],
+      "resourceTypes": ["main_frame"]
+    }
   }
 ]
