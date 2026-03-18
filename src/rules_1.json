@@ -18,7 +18,7 @@
         "vssps.visualstudio.com",
         "vsstatus.visualstudio.com"
       ],
-      "regexFilter": "^https://(.*).visualstudio.com/(DefaultCollection/)?(.*)",
+      "regexFilter": "^https?://(.*).visualstudio.com/(DefaultCollection/)?(.*)",
       "resourceTypes": ["main_frame"]
     }
   },
