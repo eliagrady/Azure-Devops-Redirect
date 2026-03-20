@@ -1,29 +1,38 @@
 [
   {
     "id": 1,
-    "priority": 10,
+    "priority": 1,
     "action": {
       "type": "redirect",
       "redirect": {
-        "regexSubstitution": "https://dev.azure.com/\\1/\\2"
+        "regexSubstitution": "https://dev.azure.com/\\1/\\3"
       }
     },
     "condition": {
-      "regexFilter": "^https://(msazure).visualstudio.com/DefaultCollection/(.*)",
+      "excludedRequestDomains": [
+        "app.vsaex.visualstudio.com",
+        "code.visualstudio.com",
+        "developercommunity.visualstudio.com",
+        "marketplace.visualstudio.com",
+        "my.visualstudio.com",
+        "vssps.visualstudio.com",
+        "vsstatus.visualstudio.com"
+      ],
+      "regexFilter": "^https?://(.*).visualstudio.com/(DefaultCollection/)?(.*)",
       "resourceTypes": ["main_frame"]
     }
   },
   {
     "id": 2,
-    "priority": 1,
+    "priority": 10,
     "action": {
       "type": "redirect",
       "redirect": {
-        "regexSubstitution": "https://dev.azure.com/\\1/\\2"
+        "transform": { "host": "aex.dev.azure.com" }
       }
     },
     "condition": {
-      "regexFilter": "^https://(msazure).visualstudio.com/(.*)",
+      "requestDomains": ["app.vsaex.visualstudio.com"],
       "resourceTypes": ["main_frame"]
     }
   }
